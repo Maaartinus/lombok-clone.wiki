@@ -17,3 +17,7 @@ Some research on the JavaFX property model shows that it really can't be easily 
 h2. List comprehensions and/or closures
 
 Exactly _how_ still needs to be sorted out.
+
+h2. Singlethon template
+
+It would be nice to declare and implement annotation for making singlethon from class as shown in Singlethon template.
