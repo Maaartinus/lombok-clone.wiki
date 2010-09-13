@@ -4,11 +4,13 @@ h1. Step 1
 
 Download
 
-"http://cloud.github.com/downloads/rzwitserloot/lombok/lombok.jar":http://cloud.github.com/downloads/rzwitserloot/lombok/lombok.jar
+"http://cloud.github.com/downloads/rzwitserloot/lombok/lombok-latest.zip":http://cloud.github.com/downloads/rzwitserloot/lombok/lombok-latest.zip
+
+and extract the files in the zip archive to a temporary directory.
 
 h1. Step2a (For javac)
 
-For javac (and ant, and maven, and anything else that ends up calling javac internally): Just make sure lombok.jar is on the compiler's classpath (by using the -classpath) switch. That way your annotations will be found, and the voodoo magic is applied. Example:
+For javac (and ant, and maven, and anything else that ends up calling javac internally): Just make sure lombok.jar is on the compiler's classpath (by using the -classpath) switch, so copy lombok.jar to your project's library directory. That way your annotations will be found, and the voodoo magic is applied. Example:
 
 <pre>
     javac -classpath lombok.jar *.java
@@ -18,15 +20,14 @@ For example java files to see lombok in action, go to step 3.
 
 h1. Step2b (For eclipse)
 
-Make sure you start your eclipse with a javac v1.6. On Mac OS X, this is somewhat difficult (though an update by apple should soon fix this issue). See [[Running Eclipse on java 1.6 on Mac OS X|EclipseOnMac]] for more info.
+Make sure you start your eclipse with a javac v1.6. On Mac OS X, you need to have the very latest version of apple's JVM (so, run System Update), you need to have leopard or more, and you need to have a 64-bit processor (all macs made in the last 2 years qualify). You also need Eclipse v3.5 with cocoa-x64 bindings, which you probably don't have. See [[Running Eclipse on java 1.6 on Mac OS X|EclipseOnMac]] for more info.
 
 Go to your eclipse directory and find the eclipse.ini file. On windows and linux, it should be in the same directory as eclipse.exe. On Mac OS X, it should be in the Eclipse.app/Contents/MacOS subdir.
 
-Copy lombok.jar to the same directory as the eclipse.ini file, and then edit eclipse.ini to add the following lines:
+Copy lombok.jar and lombok.eclipse.agent.jar to the same directory as the eclipse.ini file, and then edit eclipse.ini to add the following line:
 
 <pre>
     -javaagent:lombok.eclipse.agent.jar
-    -Xbootclasspath/a:lombok.jar:lombok.eclipse.agent.jar
 </pre>
 
 restart eclipse, and watch the magic happen!
@@ -36,17 +37,17 @@ h1. Step 3
 Write the following 2 source files and be amazed:
 
 <pre>
-    public class Foo {
-        private @Getter int foo = 10;
-
-        public String toString() {
-            return "" + getFoo();
-        }
+    public @Data class Foo {
+        private int foo;
     }
 
     public class Bar {
         public static void main(String[] args) {
-            System.out.println(new Foo().getFoo());
+            System.out.println(new Foo(10).getFoo());
+            System.out.println(new Foo(10));
         }
     }
 </pre>
+
+
+For extra fun, hit 'cmd/ctrl+O' while in Foo to see all the methods that @Data has generated for you, or try to auto-complete (cmd/ctrl+space) on "new Foo(10)", to see getFoo, setFoo, toString, hashCode, and equals, as well as a constructor, all generated for you!
