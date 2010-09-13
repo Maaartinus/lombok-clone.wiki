@@ -2,3 +2,4 @@ Welcome to the lombok wiki!
 
 [[Installation Instructions|Install]]
 [[Contributing]]
+[[Overview of all Lombok features|Features]]
