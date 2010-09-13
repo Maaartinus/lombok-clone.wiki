@@ -1,0 +1,7 @@
+We really ought to have a lombok compiler tool, which takes existing java code with lombok transformations in them, and produces a java source file that can run without lombok. Such a tool should attempt to preserve as much formatting as it can. This way, there's always an 'opt out' for lombok: Just run all your source files through this tool. Such a tool can also help for any tool that works on java source files but isn't lombok-aware, such as:
+
+# The "GWT":http://code.google.com/webtoolkit/ compiler.
+# The javadoc compiler (though, a directly solution for javadoc may also be desirable, instead of forcing a two-step lombok-apply, then run this through javadoc process).
+# "pmd":http://pmd.sourceforge.net/ is a bug finding tools that works on java sources.
+
+In order to preserve not just the style of the existing code, but also style any generated code properly, you'd really need a description of a user's style, which eclipse (and other IDEs) usually have, so building it as a plugin might be a good idea. It _has_ to be available as an ant build target as well (with the caveat that it won't do a particularly good job of preserving style), so that tools like javadoc and pmd can be run automatically during the build process.
