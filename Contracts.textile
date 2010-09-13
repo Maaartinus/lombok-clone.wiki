@@ -1,0 +1,59 @@
+<pre>
+public interface NumberContract<T extends Number> extends ClassContract {
+	public T constructor();
+	public T constructor(Number n);
+	public T zero();
+	public T succ(T base);
+}
+
+@Satisfies(NumberContract.class)
+public class Integer extends Number {
+	public Integer() {return 0;}
+	public Integer(Number n) {return n.intValue();}
+	public static Integer zero() {return 0;}
+	public static Integer succ(Integer in) {return in+1};
+}
+
+public class Math {
+	public static <N extends Number> N one(Class<N> clazz) {
+		NumberContract<N> contract = Contracts.NumberContract(clazz);
+		return contract.succ(contract.zero());
+	}
+}
+
+public class Example {
+	public static void main(String[] args) {
+		Integer one = Math.one(Integer.class);
+	}
+}
+</pre>
+
+
+---------------------------------------------------------------------
+
+<pre>
+public interface ClassContract {
+	public Class<T> contractFor();
+}
+
+public class Contracts {
+	public static <T,C> C of(Class<C> contract, Class<T> type) {
+		for (ClassContract<?> c : spiload(contract)) {
+			if (c.contractFor().equals(type)) return c;
+		}
+		
+		return null;
+	}
+}
+
+@ProviderFor(NumberContract.class)
+public class Integer$contract$NumberContract implements NumberContract<Integer> {
+	public static Integer$contract$NumberContract INSTANCE = new Integer$contract$NumberContract();
+	
+	public Integer constructor() { return new Integer(); }
+	public Integer constructor(Number n) {return new Integer(n);}
+	public Integer zero() {return Integer.zero();}
+	public Integer succ(Integer in) {return Integer.succ(in)};
+	public Class<Integer> contractFor() {return Integer.class};
+}
+</pre>
