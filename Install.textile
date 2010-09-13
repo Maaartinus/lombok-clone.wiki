@@ -4,7 +4,7 @@ h1. Step 1 of 1
 
 Download
 
-"http://cloud.github.com/downloads/rzwitserloot/lombok/lombok.jar":http://cloud.github.com/downloads/rzwitserloot/lombok/lombok.jar
+"http://projectlombok.googlecode.com/files/lombok.jar":http://projectlombok.googlecode.com/files/lombok.jar
 
 and double-click it. That's all there is to it!
 
