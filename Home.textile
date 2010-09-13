@@ -1,4 +1,4 @@
-Welcome to the lombok wiki!
+Welcome to the Lombok wiki!
 
 [[Installation Instructions|Install]]
 [[Contributing]]
