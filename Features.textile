@@ -1,11 +1,3 @@
-h1. List of all features
+<iframe style="float: left;" src="http://github.com/rzwitserloot/lombok/raw/&#50;adf65aeb38ef33d665c1bfd85039f28659ceb27/usage_examples/DataExample_post.jpage/" width="400" height="300"></iframe>
 
-h2. @Getter and @Setter
-
-h2. @Data
-
-h2. @Cleanup
-
-h2. @Synchronized
-
-h2. @SneakyThrows
+<iframe src="http://github.com/rzwitserloot/lombok/raw/&#50;adf65aeb38ef33d665c1bfd85039f28659ceb27/usage_examples/DataExample_post.jpage/" width="400" height="300"></iframe>
