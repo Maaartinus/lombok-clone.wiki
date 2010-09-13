@@ -1,1 +1,3 @@
 Welcome to the lombok wiki!
+
+[[Installation Instructions|Install]]
