@@ -25,8 +25,8 @@ Go to your eclipse directory and find the eclipse.ini file. On windows and linux
 Copy lombok.jar to the same directory as the eclipse.ini file, and then edit eclipse.ini to add the following lines:
 
 <pre>
-    -javaagent:lombok.jar
-    -Xbootclasspath/a:lombok.jar
+    -javaagent:lombok.eclipse.agent.jar
+    -Xbootclasspath/a:lombok.jar:lombok.eclipse.agent.jar
 </pre>
 
 restart eclipse, and watch the magic happen!
