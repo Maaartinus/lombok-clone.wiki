@@ -1,0 +1,50 @@
+<b>lombok works ONLY on javac 1.6 and beyond!</b>
+
+h1. Step 1
+
+Download
+
+"http://files.fourstarters.com/lombok.jar":http://files.fourstarters.com/lombok.jar
+
+h1. Step2a (For javac)
+
+For javac (and ant, and maven, and anything else that ends up calling javac internally): Just make sure lombok.jar is on the compiler's classpath (by using the -classpath) switch. That way your annotations will be found, and the voodoo magic is applied. Example:
+
+<pre>
+    javac -classpath lombok.jar *.java
+</pre>
+
+For example java files to see lombok in action, go to step 3.
+
+h1. Step2b (For eclipse)
+
+Go to your eclipse directory and find the eclipse.ini file. On windows and linux, it should be in the same directory as eclipse.exe. On Mac OS X, it should be in the Eclipse.app/Contents/MacOS subdir.
+
+Copy lombok.jar to the same directory as the eclipse.ini file, and then edit eclipse.ini to add the following lines:
+
+<pre>
+    -javaagent:lombok.jar
+    -Xbootclasspath/a:lombok.jar
+</pre>
+
+restart eclipse, and watch the magic happen!
+
+h1. Step 3
+
+Write the following 2 source files and be amazed:
+
+<pre>
+    public class Foo {
+        private @Getter int foo = 10;
+
+        public String toString() {
+            return "" + getFoo();
+        }
+    }
+
+    public class Bar {
+        public static void main(String[] args) {
+            System.out.println(new Foo().getFoo());
+        }
+    }
+</pre>
