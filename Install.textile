@@ -4,7 +4,7 @@ h1. Step 1
 
 Download
 
-"http://files.fourstarters.com/lombok.jar":http://files.fourstarters.com/lombok.jar
+"http://cloud.github.com/downloads/rzwitserloot/lombok/lombok.jar":http://cloud.github.com/downloads/rzwitserloot/lombok/lombok.jar
 
 h1. Step2a (For javac)
 
