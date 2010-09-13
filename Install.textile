@@ -18,6 +18,8 @@ For example java files to see lombok in action, go to step 3.
 
 h1. Step2b (For eclipse)
 
+Make sure you start your eclipse with a javac v1.6. On Mac OS X, this is somewhat difficult (though an update by apple should soon fix this issue). See [[Running Eclipse on java 1.6 on Mac OS X|EclipseOnMac]] for more info.
+
 Go to your eclipse directory and find the eclipse.ini file. On windows and linux, it should be in the same directory as eclipse.exe. On Mac OS X, it should be in the Eclipse.app/Contents/MacOS subdir.
 
 Copy lombok.jar to the same directory as the eclipse.ini file, and then edit eclipse.ini to add the following lines:
