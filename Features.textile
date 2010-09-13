@@ -1,0 +1,11 @@
+h1. List of all features
+
+h2. @Getter and @Setter
+
+h2. @Data
+
+h2. @Cleanup
+
+h2. @Synchronized
+
+h2. @SneakyThrows
