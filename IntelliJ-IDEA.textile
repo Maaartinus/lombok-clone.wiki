@@ -1,3 +1,5 @@
 "IntelliJ IDEA":ttp://www.jetbrains.com/idea/
 
 IDEA is not open source, and I heard a rumour that it does not use javac internally for parsing source files - just for compilation. That would mean quite a bit of work to make IDEA support lombok.
+
+See here for more details: http://osdir.com/ml/javaposse/2010-05/msg00472.html
