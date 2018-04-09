@@ -1,9 +1,0 @@
-h1. The source
-
-project lombok is hosted on "github":http://github.com/rzwitserloot/lombok, as a "git":http://en.wikipedia.org/wiki/Git_(software) repository.
-
-Feel free to fork the project and play around with it. If you have a nice contribution to share with us, please tell us all about it on the "mailing list":http://groups.google.com/group/project-lombok!
-
-Have a look at the [[open issues]] page if you need an idea about what to contribute.
-
-If you want to download the source, click the 'source' tab at the top of your screen, or follow this link: "http://github.com/rzwitserloot/lombok/tree/master":http://github.com/rzwitserloot/lombok/tree/master
