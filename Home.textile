@@ -1,5 +1,0 @@
-Welcome to the Lombok wiki!
-
-[[Installation Instructions|Install]]
-[[Contributing]]
-[[Overview of all Lombok features|Features]]
