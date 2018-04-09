@@ -9,12 +9,12 @@ method names (as for example `@After("init(float,double)")`).
 If the fully qualification is not present, the method is called after all the overloaded versions.
 
 For example,
-> 
-@Data class A{  
-   int f1;
-   int f2;
-   @After("init")void m(){if(this.f1>this.f2){...}}
-   @After("getF1")void m2(){...}
-   }
 
+> `@Data class A{`<br/>
+> &nbsp;&nbsp;`int f1;`<br/>
+> &nbsp;&nbsp;`int f2;`<br/>
+> &nbsp;&nbsp;`@After("init")void m(){if(this.f1>this.f2){...}}`<br/>
+> &nbsp;&nbsp;`@After("getF1")void m2(){...}`<br/>
+> &nbsp;&nbsp;`}`
+ 
 Would call m after the constructor and m2 after the getter for f2.
