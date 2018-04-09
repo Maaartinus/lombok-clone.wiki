@@ -1,5 +1,0 @@
-"netbeans":http://www.netbeans.org/
-
-Some work has been done on netbeans support in the *netbeans* branch. Netbeans does use a slightly modified version of javac v1.6 under the hood, so adapting netbeans to work with lombok should be easy.
-
-Unfortunately, the java agent trick used currently to make eclipse work with lombok does not appear to work with netbeans; the agent stops being called on to modify classes halfway through. Possibly netbeans is spawning another JVM?
