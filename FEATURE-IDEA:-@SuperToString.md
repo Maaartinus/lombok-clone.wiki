@@ -26,3 +26,10 @@ and for classes which extend something, the same, except `internalToString` look
 	}
 
 Now you get a much nicer toString: `Child[parentField=5, childField=10]`.
+
+# Maaartin's Notes
+
+- It's possible to reuse `super.toString` without `internalToString` albeit at the price of some copying and creating some garbage. The advantage would be it working even when `super.toString` isn't lombok-generated. It'd require some more logic to work well (basically, find the parentheses). Just an idea.
+- I'd rename `internalToString` to `appendFieldsTo`.
+- I guess, it should be an option on `@ToString` rather then a new annotation, as the two can't be combined (especially, `@SuperToString` with the old `@ToString` on the superclass would not work when a helper method gets used). Maybe `@ToString(embedSuper=true)`.
+- The old option `callSuper=true` is still the right thing in some cases.
